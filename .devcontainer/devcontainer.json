@@ -1,0 +1,96 @@
+{
+    "name": ".NET Library - ToonFormat",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+    // Required features per standards
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "upgradePackages": true,
+            "username": "vscode"
+        },
+        "ghcr.io/devcontainers/features/git:1": {
+            "ppa": true,
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/dotnet:2": {
+            "version": "latest",
+            "installUsingApt": true
+        },
+        "ghcr.io/devcontainers/features/powershell:1": {
+            "version": "latest"
+        }
+    },
+
+    // VS Code customizations
+    "customizations": {
+        "vscode": {
+            // Mandatory core extensions + language-specific extensions
+            "extensions": [
+                // Mandatory: AI Assistance
+                "GitHub.copilot",
+                "GitHub.copilot-chat",
+                
+                // Mandatory: Documentation
+                "yzhang.markdown-all-in-one",
+                "DavidAnson.vscode-markdownlint",
+                
+                // Mandatory: Code Quality
+                "streetsidesoftware.code-spell-checker",
+                "esbenp.prettier-vscode",
+                
+                // Mandatory: Git
+                "mhutchie.git-graph",
+                
+                // C# Development (includes built-in analyzers/linters)
+                "ms-dotnettools.csharp",
+                "ms-dotnettools.csdevkit",
+                "ms-dotnettools.vscode-dotnet-runtime",
+                
+                // Shell/Bash (for .sh scripts)
+                "timonwong.shellcheck",
+                "foxundermoon.shell-format",
+                
+                // PowerShell (for .ps1 scripts)
+                "ms-vscode.powershell",
+                
+                // Additional useful extensions
+                "EditorConfig.EditorConfig"
+            ],
+            "settings": {
+                // Editor settings
+                "editor.formatOnSave": true,
+                "editor.bracketPairColorization.enabled": true,
+                "editor.guides.bracketPairs": true,
+                
+                // C# settings
+                "dotnet.defaultSolution": "ToonFormat.sln",
+                "omnisharp.enableRoslynAnalyzers": true,
+                "omnisharp.enableEditorConfigSupport": true,
+                
+                // Terminal settings
+                "terminal.integrated.defaultProfile.linux": "zsh",
+                
+                // File associations
+                "files.associations": {
+                    "*.json": "jsonc"
+                }
+            }
+        }
+    },
+
+    // Container configuration
+    "remoteUser": "vscode",
+    "shutdownAction": "stopContainer",
+    
+    // Post-create command (mandatory)
+    "postCreateCommand": "chmod +x .devcontainer/post_create.sh && .devcontainer/post_create.sh",
+    
+    // Forward ports if needed for testing
+    "forwardPorts": [],
+    
+    // Environment variables
+    "containerEnv": {
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1"
+    }
+}
